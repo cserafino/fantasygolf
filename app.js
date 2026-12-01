@@ -179,7 +179,7 @@ async function pageTeam() {
       catch (e) { localStorage.removeItem('golfMe'); login(e.message); }
     };
     go.onclick = submit;
-    $('#pin').onkeydown = (e) => e.key === 'Enter' && submit();
+    $('#pin').onkeydown = (e) => { if (e.key === 'Enter') submit(); };
   }
 
   async function start() {
@@ -332,7 +332,7 @@ async function pageAdmin() {
     main.innerHTML = `<div class="card" style="max-width:420px;margin:30px auto"><h2>Commissioner</h2>${msg ? `<div class="notice bad">${esc(msg)}</div>` : ''}
       <div class="row"><input id="pw" type="password" placeholder="Commissioner password" style="flex:1"><button id="go">Enter</button></div></div>`;
     const go = () => { pw = $('#pw').value; refresh(); };
-    $('#go').onclick = go; $('#pw').onkeydown = (e) => e.key === 'Enter' && go();
+    $('#go').onclick = go; $('#pw').onkeydown = (e) => { if (e.key === 'Enter') go(); };
   }
   const act = async (action, extra, msg) => { try { await call(action, extra); toast(msg || 'Saved'); await refresh(); } catch (e) { toast(e.message); } };
 
